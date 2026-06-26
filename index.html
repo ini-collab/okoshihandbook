@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>地域おこし協力隊 活動ハンドブック｜千葉県内の隊員向け</title>
-<meta name="description" content="千葉県内で活動する地域おこし協力隊向けの学習ハンドブック。制度・法律・活動費・税金・起業を、ジャンルとキーワードの両方から調べられます。自治体を選ぶと個別情報も表示。令和8年6月時点の最新情報。制作・運営：地域おこし応援隊。">
+<meta name="description" content="千葉県内で活動する地域おこし協力隊向けの学習ハンドブック。制度・税金・起業をキーワード検索、千葉県の地域・市町村の特色・名産品・観光資源を専用フォームで検索できます。令和8年6月時点。制作・運営：地域おこし応援隊。">
 <style>
   :root{
-    --ai:#16384a; --kawa:#2f6f8f; --ashi:#4f7d5a; --kin:#b9842f;
+    --ai:#16384a; --kawa:#2f6f8f; --ashi:#4f7d5a; --kin:#b9842f; --akane:#a64b3a;
     --washi:#f6f3ec; --card:#ffffff; --sumi:#272d2c; --usuzumi:#5d6968;
-    --line:#e3ddcf; --line2:#efeae0; --ph:#c0392b;
+    --line:#e3ddcf; --line2:#efeae0;
     --mincho:"Yu Mincho","YuMincho","Hiragino Mincho ProN","Hiragino Mincho Pro","HG明朝E","MS PMincho",serif;
     --gothic:"Yu Gothic","YuGothic","Hiragino Kaku Gothic ProN","Hiragino Sans","Meiryo",system-ui,sans-serif;
   }
@@ -20,7 +20,6 @@
   a{color:var(--kawa);text-decoration:none;}
   a:hover{text-decoration:underline;}
 
-  /* ===== ヘッダー ===== */
   .hero{position:relative;overflow:hidden;background:linear-gradient(180deg,#13313f 0%,#1b4658 55%,#236079 100%);color:#f4f1e8;padding:50px 22px 64px;}
   .hero .wave{position:absolute;left:0;right:0;bottom:-2px;width:100%;height:70px;display:block;}
   .hero-inner{max-width:1020px;margin:0 auto;position:relative;z-index:2;}
@@ -40,23 +39,8 @@
   .kw{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);color:#eef5f7;border-radius:999px;padding:5px 13px;font-size:.84rem;cursor:pointer;transition:background .15s;}
   .kw:hover{background:rgba(255,255,255,.26);}
 
-  /* ===== 自治体セレクタ ===== */
-  .munibar{background:#fff;border-bottom:1px solid var(--line);box-shadow:0 2px 10px rgba(20,50,65,.05);position:sticky;top:0;z-index:30;}
-  .munibar-in{max-width:1020px;margin:0 auto;padding:14px 22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
-  .munibar .lbl{font-weight:700;color:var(--ai);font-size:.94rem;display:flex;align-items:center;gap:8px;}
-  .munibar .lbl svg{width:18px;height:18px;color:var(--kawa);}
-  .selwrap{position:relative;flex:1;min-width:200px;max-width:340px;}
-  #muni{width:100%;font-family:var(--gothic);font-size:1rem;color:var(--ai);background:#f7f9fa;
-    border:1.5px solid var(--kawa);border-radius:10px;padding:11px 38px 11px 14px;cursor:pointer;appearance:none;font-weight:600;}
-  .selwrap::after{content:"▾";position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--kawa);pointer-events:none;font-size:.9rem;}
-  .munistate{font-size:.86rem;color:var(--usuzumi);display:flex;align-items:center;gap:10px;}
-  .munistate .pin{color:var(--ashi);font-weight:700;}
-  .munistate .chg{color:var(--kawa);cursor:pointer;background:none;border:0;font-family:var(--gothic);font-size:.84rem;text-decoration:underline;padding:0;}
+  main{max-width:1020px;margin:0 auto;padding:34px 22px 40px;}
 
-  /* ===== 本体 ===== */
-  main{max-width:1020px;margin:0 auto;padding:34px 22px 80px;}
-
-  /* ロードマップ案内 */
   .roadcta{display:flex;align-items:center;gap:16px;background:linear-gradient(110deg,#1b4658,#2f6f8f);color:#fff;border-radius:14px;padding:18px 22px;margin-bottom:30px;cursor:pointer;transition:transform .15s;}
   .roadcta:hover{transform:translateY(-2px);}
   .roadcta .ri{flex:none;width:46px;height:46px;border-radius:11px;background:rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center;}
@@ -73,7 +57,6 @@
   .cat{border:1px solid var(--line);background:#fff;color:var(--ai);border-radius:999px;padding:9px 16px;font-size:.9rem;cursor:pointer;
     font-family:var(--gothic);display:inline-flex;align-items:center;gap:8px;transition:all .16s;line-height:1;}
   .cat .dot{width:9px;height:9px;border-radius:50%;background:var(--kawa);flex:none;}
-  .cat.muni .dot{background:var(--kin);}
   .cat:hover{border-color:var(--kawa);background:#f0f6f8;}
   .cat.active{background:var(--ai);border-color:var(--ai);color:#fff;}
   .cat.active .dot{background:#9fd0e0;}
@@ -85,18 +68,14 @@
   .resultbar .reset{font-size:.85rem;color:var(--kawa);cursor:pointer;background:none;border:0;font-family:var(--gothic);}
   .resultbar .reset:hover{text-decoration:underline;}
 
-  /* カード */
   .card{background:var(--card);border:1px solid var(--line);border-radius:13px;margin-bottom:13px;overflow:hidden;transition:box-shadow .18s,border-color .18s;}
   .card:hover{box-shadow:0 6px 22px rgba(20,50,65,.07);}
   .card.open{border-color:var(--kawa);box-shadow:0 8px 26px rgba(20,50,65,.1);}
-  .card.muniCard{border-left:4px solid var(--kin);}
   .card-head{display:flex;align-items:flex-start;gap:15px;padding:19px 22px;cursor:pointer;}
   .card-icon{flex:none;width:42px;height:42px;border-radius:10px;background:#eef5f7;color:var(--kawa);display:flex;align-items:center;justify-content:center;margin-top:2px;}
-  .card.muniCard .card-icon{background:#f8eed8;color:var(--kin);}
   .card-icon svg{width:23px;height:23px;}
   .card-head .ht{flex:1;min-width:0;}
   .card-tag{font-size:.72rem;letter-spacing:.08em;color:var(--ashi);font-weight:700;display:inline-block;margin-bottom:4px;}
-  .card.muniCard .card-tag{color:var(--kin);}
   .card-title{font-size:1.12rem;font-weight:700;color:var(--ai);margin:0 0 3px;line-height:1.5;}
   .card-sum{font-size:.9rem;color:var(--usuzumi);margin:0;}
   .chev{flex:none;color:var(--usuzumi);transition:transform .2s;margin-top:8px;}
@@ -114,7 +93,6 @@
   .card-body ul,.card-body ol{margin:8px 0;padding-left:1.3em;}
   .card-body li{margin:5px 0;font-size:.95rem;}
   .card-body strong{color:var(--ai);}
-  .ph{color:var(--ph);font-weight:700;}
 
   .note{border-radius:10px;padding:13px 16px;margin:14px 0;font-size:.9rem;background:#fbf6ea;border:1px solid #ecdcb8;}
   .note.new{background:#eef6f1;border-color:#cae0d0;}
@@ -134,7 +112,6 @@
   figure{margin:18px 0;}
   figcaption{font-size:.8rem;color:var(--usuzumi);margin-top:8px;text-align:center;}
   .fig{background:#fbfaf6;border:1px solid var(--line);border-radius:11px;padding:20px 18px;}
-
   .timeline{display:flex;gap:6px;align-items:stretch;}
   .tl-seg{flex:1;border-radius:8px;padding:13px 8px;text-align:center;color:#fff;font-size:.84rem;line-height:1.45;}
   .tl-seg b{display:block;font-size:1.02rem;}
@@ -143,30 +120,24 @@
   .tl-labels{display:flex;margin-top:8px;font-size:.78rem;color:var(--usuzumi);}
   .tl-labels span:first-child{flex:3;}
   .tl-labels span:last-child{flex:2;text-align:center;color:var(--ashi);font-weight:700;}
-
   .moneybar{display:flex;height:54px;border-radius:9px;overflow:hidden;border:1px solid var(--line);}
   .mb-seg{display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-size:.82rem;line-height:1.3;padding:4px;}
   .mb-seg b{font-size:1rem;}
-  .mb-1{background:var(--ai);}
-  .mb-2{background:var(--ashi);}
+  .mb-1{background:var(--ai);}.mb-2{background:var(--ashi);}
   .moneytotal{text-align:right;font-size:.86rem;color:var(--usuzumi);margin-top:9px;}
   .moneytotal b{font-family:var(--mincho);color:var(--ai);font-size:1.35rem;}
-
   .yearline{margin:10px 0 4px;}
   .ym{display:flex;gap:13px;padding:9px 0;border-top:1px dashed var(--line);}
   .ym:first-child{border-top:0;}
   .ym .m{flex:none;width:78px;font-weight:700;color:var(--kawa);font-size:.86rem;}
   .ym .d{flex:1;font-size:.92rem;}
   .ym .d b{color:var(--ai);}
-
   .steps{counter-reset:s;margin:14px 0;}
   .step{position:relative;padding:4px 0 16px 46px;border-left:2px solid var(--line);margin-left:16px;}
   .step:last-child{border-left-color:transparent;padding-bottom:0;}
   .step::before{counter-increment:s;content:counter(s);position:absolute;left:-16px;top:0;width:32px;height:32px;border-radius:50%;background:var(--ai);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.92rem;}
   .step .st{font-weight:700;color:var(--ai);font-size:.98rem;}
   .step p{margin:3px 0 0;font-size:.9rem;}
-
-  /* ロードマップ（フェーズ） */
   .road{margin:8px 0;}
   .phase{border:1px solid var(--line);border-radius:11px;margin-bottom:14px;overflow:hidden;}
   .phase-h{display:flex;align-items:center;gap:12px;background:var(--ai);color:#fff;padding:11px 16px;}
@@ -176,7 +147,7 @@
   .phase-cols{display:flex;gap:0;}
   .pcol{flex:1;padding:14px 16px;}
   .pcol:first-child{border-right:1px solid var(--line2);background:#fbfaf6;}
-  .pcol .ph-t{font-size:.78rem;font-weight:700;letter-spacing:.06em;margin-bottom:6px;display:flex;align-items:center;gap:6px;}
+  .pcol .ph-t{font-size:.78rem;font-weight:700;letter-spacing:.06em;margin-bottom:6px;}
   .pcol.chk .ph-t{color:var(--kawa);}
   .pcol.act .ph-t{color:var(--ashi);}
   .pcol ul{margin:0;padding-left:1.15em;}
@@ -189,13 +160,95 @@
   .refs a:hover{background:#e3eff3;text-decoration:none;border-color:var(--kawa);}
   .refs a svg{width:13px;height:13px;flex:none;opacity:.7;}
 
-  .prompt{background:#fff;border:1.5px dashed var(--kin);border-radius:12px;padding:26px 22px;text-align:center;color:var(--usuzumi);}
-  .prompt b{display:block;color:var(--ai);font-family:var(--mincho);font-size:1.12rem;margin-bottom:6px;}
-  .prompt .arr{color:var(--kin);font-weight:700;}
-
-  .empty{text-align:center;padding:60px 20px;color:var(--usuzumi);display:none;}
+  .empty{text-align:center;padding:50px 20px;color:var(--usuzumi);display:none;}
   .empty svg{width:46px;height:46px;color:var(--line);margin-bottom:12px;}
   .empty b{display:block;color:var(--ai);font-family:var(--mincho);font-size:1.15rem;margin-bottom:6px;}
+
+  /* ===== 地域・市町村セクション（葦＝緑系で差別化） ===== */
+  .geosec{background:#f0f3ee;border-top:1px solid var(--line);margin-top:30px;}
+  .geosec-in{max-width:1020px;margin:0 auto;padding:44px 22px 70px;}
+  .geo-head .eb{font-size:.8rem;letter-spacing:.18em;color:var(--ashi);font-weight:700;display:inline-flex;align-items:center;gap:9px;margin-bottom:10px;}
+  .geo-head .eb::before{content:"";width:24px;height:1px;background:var(--ashi);display:inline-block;}
+  .geo-head h2{font-family:var(--mincho);font-size:clamp(1.5rem,3.5vw,2rem);color:var(--ai);margin:0 0 8px;letter-spacing:.04em;font-weight:600;}
+  .geo-head p{color:var(--usuzumi);font-size:.95rem;max-width:680px;margin:0 0 22px;}
+  .geosearch{display:flex;align-items:center;background:#fff;border-radius:13px;padding:5px 5px 5px 16px;border:1.5px solid var(--ashi);max-width:620px;box-shadow:0 8px 24px rgba(40,70,50,.08);}
+  .geosearch svg{flex:none;width:20px;height:20px;color:var(--ashi);}
+  #rq{flex:1;border:0;outline:0;font-size:1.02rem;padding:12px 11px;color:var(--sumi);font-family:var(--gothic);background:transparent;min-width:0;}
+  #rClear{border:0;background:#eef2ec;color:var(--usuzumi);border-radius:8px;width:32px;height:32px;font-size:1.05rem;cursor:pointer;display:none;flex:none;}
+  .ghint{margin:14px 0 4px;font-size:.84rem;color:var(--usuzumi);display:flex;flex-wrap:wrap;gap:7px;align-items:center;}
+  .ghint b{color:var(--ashi);font-weight:700;margin-right:2px;}
+  .gkw{background:#fff;border:1px solid #cfdcc9;color:var(--ashi);border-radius:999px;padding:4px 12px;font-size:.82rem;cursor:pointer;}
+  .gkw:hover{background:#e7efe3;}
+
+  .regions{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 18px;}
+  .region{border:1px solid #cfdcc9;background:#fff;color:var(--ai);border-radius:999px;padding:8px 15px;font-size:.88rem;cursor:pointer;font-family:var(--gothic);display:inline-flex;align-items:center;gap:7px;line-height:1;transition:all .15s;}
+  .region .rd{width:8px;height:8px;border-radius:50%;background:var(--ashi);}
+  .region:hover{border-color:var(--ashi);background:#eef3ea;}
+  .region.active{background:var(--ashi);border-color:var(--ashi);color:#fff;}
+  .region.active .rd{background:#cfe3d3;}
+  .region .n{font-size:.76rem;opacity:.7;}
+
+  .gbar{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:2px solid var(--ashi);padding-bottom:8px;margin-bottom:18px;flex-wrap:wrap;}
+  .gbar .gc{font-family:var(--mincho);color:var(--ai);}
+  .gbar .gc b{font-size:1.4rem;margin:0 3px;}
+  .gbar .greset{font-size:.84rem;color:var(--ashi);background:none;border:0;cursor:pointer;font-family:var(--gothic);}
+
+  .gcard{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:11px;overflow:hidden;}
+  .gcard.region-card{border-left:4px solid var(--ashi);background:#fbfcfa;}
+  .gcard.open{border-color:var(--ashi);box-shadow:0 8px 24px rgba(40,70,50,.1);}
+  .gc-head{display:flex;align-items:center;gap:14px;padding:16px 20px;cursor:pointer;}
+  .gc-ic{flex:none;width:40px;height:40px;border-radius:10px;background:#e8efe4;color:var(--ashi);display:flex;align-items:center;justify-content:center;font-weight:700;font-family:var(--mincho);font-size:1.05rem;}
+  .region-card .gc-ic{background:var(--ashi);color:#fff;}
+  .gc-ht{flex:1;min-width:0;}
+  .gc-reg{font-size:.72rem;color:var(--ashi);font-weight:700;letter-spacing:.06em;}
+  .gc-name{font-size:1.1rem;font-weight:700;color:var(--ai);margin:1px 0 0;}
+  .gc-meta{font-size:.8rem;color:var(--usuzumi);margin-top:2px;}
+  .gc-chev{flex:none;color:var(--usuzumi);transition:transform .2s;}
+  .gcard.open .gc-chev{transform:rotate(180deg);color:var(--ashi);}
+  .gc-body{display:none;padding:0 20px 22px 74px;}
+  .gcard.open .gc-body{display:block;animation:fade .25s ease;}
+  @media(max-width:640px){.gc-body{padding-left:20px;}}
+  .gc-body h5{font-size:.76rem;letter-spacing:.08em;color:var(--ashi);font-weight:700;margin:16px 0 6px;}
+  .gc-body h5:first-child{margin-top:4px;}
+  .gc-body p{font-size:.93rem;margin:6px 0;}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0;}
+  .chip{background:#eef3ea;border:1px solid #d7e3d1;color:#3c5a44;border-radius:7px;padding:4px 10px;font-size:.83rem;}
+  .chip.sim{background:#fff;border-color:#cfdcc9;color:var(--ashi);cursor:pointer;}
+  .chip.sim:hover{background:#e7efe3;}
+  .chip.mem{background:#fff;border-color:#cfdcc9;color:var(--ai);cursor:pointer;}
+  .chip.mem:hover{background:#eef3ea;}
+  .ginfo{width:100%;border-collapse:collapse;margin:6px 0;font-size:.88rem;}
+  .ginfo th,.ginfo td{border:1px solid var(--line);padding:7px 11px;text-align:left;}
+  .ginfo th{background:#f1f4ef;color:var(--ai);white-space:nowrap;width:34%;}
+  .gsrc{font-size:.76rem;color:var(--usuzumi);margin-top:12px;}
+
+  /* 検索モード切替タブ */
+  .modetabs{display:inline-flex;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:11px;padding:4px;margin-bottom:12px;gap:4px;}
+  .modetab{border:0;background:transparent;color:#dbeaef;font-family:var(--gothic);font-size:.9rem;font-weight:600;padding:8px 16px;border-radius:8px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;}
+  .modetab svg{width:16px;height:16px;}
+  .modetab.active{background:#fff;color:var(--ai);}
+  .geohint{display:none;margin-top:14px;align-items:center;gap:12px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.24);border-radius:11px;padding:11px 15px;color:#eef5f7;font-size:.9rem;flex-wrap:wrap;}
+  .geohint b{color:#fff;}
+  .geohint .jump{margin-left:auto;background:var(--ashi);color:#fff;border:0;border-radius:8px;padding:8px 14px;font-family:var(--gothic);font-size:.86rem;cursor:pointer;white-space:nowrap;}
+  .geohint .jump:hover{filter:brightness(1.08);}
+
+  /* はじめにバナー */
+  .intro{display:flex;align-items:center;gap:16px;background:#fbf3e2;border:1px solid #e7cf9f;border-left:6px solid var(--kin);border-radius:14px;padding:18px 22px;margin-bottom:16px;}
+  .intro .ii{flex:none;width:46px;height:46px;border-radius:11px;background:var(--kin);color:#fff;display:flex;align-items:center;justify-content:center;}
+  .intro .ii svg{width:25px;height:25px;}
+  .intro .it b{display:block;font-family:var(--mincho);font-size:1.12rem;color:#7a5316;letter-spacing:.03em;}
+  .intro .it span{font-size:.88rem;color:#8a6a39;}
+  .intro .igo{margin-left:auto;font-size:.88rem;background:var(--kin);color:#fff;border:0;border-radius:9px;padding:10px 16px;font-family:var(--gothic);cursor:pointer;white-space:nowrap;}
+  .intro .igo:hover{filter:brightness(1.06);}
+  @media(max-width:640px){.intro{flex-wrap:wrap;}.intro .igo{margin-left:0;width:100%;}}
+
+  /* 必読チップ */
+  .cat.must{background:#fbf3e2;border-color:#e7cf9f;color:#7a5316;font-weight:700;}
+  .cat.must .dot{background:var(--kin);}
+  .cat.must.active{background:var(--kin);border-color:var(--kin);color:#fff;}
+  .cat.must.active .dot{background:#f3dca8;}
+  .mustnote{font-size:.86rem;color:var(--usuzumi);background:#fbf6ea;border:1px solid #ecdcb8;border-radius:9px;padding:10px 14px;margin-bottom:14px;}
+  .mustnote b{color:#7a5316;}
 
   footer{background:var(--ai);color:#cddbe0;padding:38px 22px 46px;font-size:.86rem;}
   .foot-inner{max-width:1020px;margin:0 auto;}
@@ -206,11 +259,10 @@
 
   @media(max-width:640px){
     .hero{padding:38px 18px 52px;}
-    main{padding:28px 16px 60px;}
-    .card-head{padding:16px;gap:11px;}
-    .timeline{flex-wrap:wrap;}
-    .tl-seg{flex:1 1 40px;}
-    .munibar-in{gap:10px;}
+    main{padding:28px 16px 30px;}
+    .geosec-in{padding:36px 16px 56px;}
+    .card-head,.gc-head{padding:15px;gap:11px;}
+    .timeline{flex-wrap:wrap;}.tl-seg{flex:1 1 40px;}
   }
 </style>
 </head>
@@ -221,814 +273,4 @@
     <p class="eyebrow">千葉県内の地域おこし協力隊向け</p>
     <h1>地域おこし協力隊 活動ハンドブック
       <small>制度・法律・活動費・税金・起業を、知りたいときに。</small>
-    </h1>
-    <p class="lede">千葉県内で活動する隊員のために、知っておきたいことを<strong style="color:#fff">ジャンル</strong>と<strong style="color:#fff">キーワード</strong>の両方から調べられます。まず上の<strong style="color:#fff">自治体を選ぶ</strong>と、窓口・補助金などの個別情報も表示されます。掲載内容は<strong style="color:#fff">令和8年（2026年）6月時点</strong>の最新情報です。</p>
-    <div class="searchwrap">
-      <div class="searchbox">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-        <input id="q" type="text" placeholder="キーワードで探す（例：確定申告、5年延長、活動費）" autocomplete="off">
-        <button id="clearBtn" aria-label="検索をクリア">×</button>
-      </div>
-      <div class="hint">
-        <b>よく見られるキーワード</b>
-        <span class="kw">確定申告</span><span class="kw">5年延長</span><span class="kw">活動費</span>
-        <span class="kw">委託型</span><span class="kw">国民健康保険</span><span class="kw">起業支援補助金</span>
-        <span class="kw">副業</span><span class="kw">ロードマップ</span>
-      </div>
-    </div>
-  </div>
-  <svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M0,38 C180,68 360,8 540,30 C720,52 900,12 1080,30 C1260,48 1380,28 1440,34 L1440,70 L0,70 Z" fill="#f6f3ec"/>
-  </svg>
-</header>
-
-<!-- 自治体セレクタ -->
-<div class="munibar">
-  <div class="munibar-in">
-    <span class="lbl">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-6-5.3-6-10a6 6 0 0 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
-      参照する自治体
-    </span>
-    <div class="selwrap">
-      <select id="muni" aria-label="千葉県内の自治体を選択">
-        <option value="">千葉県内の市町村を選択…</option>
-      </select>
-    </div>
-    <div class="munistate" id="munistate"><span>未選択：県・国の共通情報のみ表示中</span></div>
-  </div>
-</div>
-
-<main>
-  <!-- ロードマップ導線 -->
-  <div class="roadcta" id="roadCta">
-    <div class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 19h16M4 19l4-4 4 3 4-6 4 4"/><circle cx="4" cy="19" r="0.5"/><path d="M4 5v14"/></svg></div>
-    <div class="rt"><b>3年間の活動ロードマップ</b><span>着任前から任期終了後まで、いつ何を確認・実施するかを一覧で確認</span></div>
-    <span class="go">ロードマップを開く →</span>
-  </div>
-
-  <div class="browse-h">
-    <h2>ジャンルから探す</h2>
-    <span>分野を選ぶと、キーワード検索とあわせて絞り込めます</span>
-  </div>
-  <div class="cats" id="cats"></div>
-
-  <div class="resultbar">
-    <div class="count"><b id="cnt">0</b>件の項目</div>
-    <button class="reset" id="resetBtn">絞り込みをリセット</button>
-  </div>
-
-  <div id="list"></div>
-
-  <div class="empty" id="empty">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-    <b>該当する項目が見つかりませんでした</b>
-    別のキーワードを試すか、ジャンルを「すべて」に戻してお探しください。
-  </div>
-</main>
-
-<footer>
-  <div class="foot-inner">
-    <div class="org">制作・運営：地域おこし応援隊</div>
-    <div>本ハンドブックは、千葉県内で活動する地域おこし協力隊員および応募を検討する方の理解を助けることを目的に、<strong style="color:#fff">地域おこし応援隊</strong>が一般的な情報を整理したものです（特定の自治体が作成・発行する公的文書ではありません）。</div>
-    <p style="margin:14px 0 0;">
-      <a href="https://www.pref.chiba.lg.jp/shichou/chiikiokoshi/index.html" target="_blank" rel="noopener">千葉県 地域おこし協力隊について ↗</a>　／　
-      <a href="https://life-style.chiba.jp/" target="_blank" rel="noopener">千葉県移住ポータル「ちばらしい暮らし」 ↗</a>　／　
-      <a href="https://www.soumu.go.jp/chiikiokoshitai/" target="_blank" rel="noopener">総務省 地域おこし協力隊ナビ ↗</a>
-    </p>
-    <div class="disc">
-      ＜ご利用にあたっての注意＞　報酬・活動費の額、雇用形態、福利厚生、補助金の有無・要件・様式などは、自治体ごと・契約ごとに異なります。お住まい・活動予定の市町村での具体的な取扱いは、各市町村の担当課・募集要項・契約書で必ずご確認ください。〔　〕で示した箇所は自治体ごとに確認・記入が必要な項目です。<br>
-      税金・社会保険・確定申告に関する記載は制度の概要であり、個別の判断（契約形態・所得・控除・副業の有無など）により結論が変わります。最終的な判断は、所轄の税務署・年金事務所・市区町村の担当課、または税理士等の専門家にご確認ください。
-    </div>
-    <div class="updated">最終更新：令和8年（2026年）6月　／　制作・運営：地域おこし応援隊　／　対象：千葉県内で活動する地域おこし協力隊</div>
-  </div>
-</footer>
-
-<script>
-/* ===== 千葉県内 市町村（37市・16町・1村＝54） ===== */
-const CHIBA = {
-  "市":["千葉市","銚子市","市川市","船橋市","館山市","木更津市","松戸市","野田市","茂原市","成田市","佐倉市","東金市","旭市","習志野市","柏市","勝浦市","市原市","流山市","八千代市","我孫子市","鴨川市","鎌ケ谷市","君津市","富津市","浦安市","四街道市","袖ケ浦市","八街市","印西市","白井市","富里市","南房総市","匝瑳市","香取市","山武市","いすみ市","大網白里市"],
-  "町":["酒々井町","栄町","神崎町","多古町","東庄町","九十九里町","芝山町","横芝光町","一宮町","睦沢町","白子町","長柄町","長南町","大多喜町","御宿町","鋸南町"],
-  "村":["長生村"]
-};
-
-/* ===== ジャンル ===== */
-const CATS = [
-  {key:"all",   label:"すべて"},
-  {key:"road",  label:"3年間のロードマップ"},
-  {key:"kihon", label:"制度の基本"},
-  {key:"ninki", label:"任期・制度改正"},
-  {key:"okane", label:"活動費・報酬の仕組み"},
-  {key:"koyou", label:"雇用形態"},
-  {key:"zeikin",label:"税金・社会保険"},
-  {key:"hou",   label:"法律・服務・コンプラ"},
-  {key:"kigyou",label:"起業・事業承継"},
-  {key:"kokoro",label:"活動の心構え"},
-  {key:"soudan",label:"相談・サポート窓口"},
-  {key:"muni",  label:"自治体別の個別情報"},
-];
-
-const IC = {
-  road:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 19h16M4 19l4-4 4 3 4-6 4 4M4 5v14"/></svg>',
-  kihon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 5h16M4 5v14M4 19h16M20 5v14"/><path d="M8 9h8M8 13h6"/></svg>',
-  ninki:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg>',
-  okane:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg>',
-  koyou:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M16 21v-2a4 4 0 0 0-8 0v2"/><circle cx="12" cy="7" r="3.2"/></svg>',
-  zeikin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 3h6l4 4v14H5V3z"/><path d="M9 13l2 2 4-4"/></svg>',
-  hou:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3v18M5 7l-2 6h6zM19 7l-2 6h6z"/><path d="M7 21h10"/></svg>',
-  kigyou:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 14l4-9 4 7 4-5 4 8"/><path d="M4 20h16"/></svg>',
-  kokoro:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21s-7-4.5-9-9a4.5 4.5 0 0 1 9-2 4.5 4.5 0 0 1 9 2c-2 4.5-9 9-9 9z"/></svg>',
-  soudan:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 11.5a8.5 8.5 0 0 1-12 7.7L3 21l1.8-6A8.5 8.5 0 1 1 21 11.5z"/></svg>',
-  muni:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21s-6-5.3-6-10a6 6 0 0 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>',
-};
-
-const EXT='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';
-function refs(list){
-  return '<div class="refs"><div class="rl">参考・参照先（公式・最新）</div>'+
-    list.map(r=>`<a href="${r.u}" target="_blank" rel="noopener">${r.t} ${EXT}</a>`).join('')+'</div>';
-}
-
-/* 共通の参照リンク（生存・安定を確認済み） */
-const R = {
-  soumuNavi:{t:"総務省 地域おこし協力隊ナビ",u:"https://www.soumu.go.jp/chiikiokoshitai/"},
-  soumuFaq:{t:"総務省 よくある質問（FAQ）",u:"https://www.soumu.go.jp/chiikiokoshitai/faq/index.html"},
-  soumuDocs:{t:"総務省 通知・資料（事務連絡等）",u:"https://www.soumu.go.jp/chiikiokoshitai/documents/index.html"},
-  soumuData:{t:"総務省 令和7年度 活動・定住状況",u:"https://www.soumu.go.jp/menu_news/s-news/01gyosei08_02000325.html"},
-  soumuTop:{t:"総務省 地域おこし協力隊（制度トップ）",u:"https://www.soumu.go.jp/main_sosiki/jichi_gyousei/c-gyousei/02gyosei08_03000066.html"},
-  join:{t:"JOIN 地域おこし協力隊とは",u:"https://www.iju-join.jp/chiikiokoshi/about.html"},
-  joinqa:{t:"JOIN よくある質問（Q&A）",u:"https://www.iju-join.jp/section/qa/"},
-  joinChiba:{t:"JOIN 千葉県の情報",u:"https://www.iju-join.jp/prefectures/chiba/index.html"},
-  chiba:{t:"千葉県 地域おこし協力隊について",u:"https://www.pref.chiba.lg.jp/shichou/chiikiokoshi/index.html"},
-  chibaLife:{t:"千葉県移住ポータル ちばらしい暮らし",u:"https://life-style.chiba.jp/"},
-  nta:{t:"国税庁",u:"https://www.nta.go.jp/"},
-  ntaKakutei:{t:"国税庁 確定申告",u:"https://www.nta.go.jp/taxes/shiraberu/shinkoku/kakutei.htm"},
-  ntaAo:{t:"国税庁 青色申告制度（No.2070）",u:"https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2070.htm"},
-  jfc:{t:"日本政策金融公庫",u:"https://www.jfc.go.jp/"},
-  yorozuChiba:{t:"千葉県よろず支援拠点",u:"https://chibayorozu.go.jp/"},
-  yorozu:{t:"よろず支援拠点 全国本部",u:"https://yorozu.smrj.go.jp/"},
-};
-
-/* ===== コンテンツ（令和8年6月時点） ===== */
-const ITEMS = [
-
-/* ---------- 3年ロードマップ ---------- */
-{
-  cat:"road", title:"3年間の活動ロードマップ（確認・実施チェック）",
-  summary:"着任前から任期終了後まで、各フェーズで「確認すること」「実施すること」を整理。届出・保険・税・起業準備の抜け漏れを防ぎます。",
-  tags:["ロードマップ","スケジュール","チェックリスト","着任前","1年目","2年目","3年目","任期終了後","準備","流れ","やること"],
-  body:`
-  <p>協力隊の3年間は、活動そのものに加えて、<strong>届出・保険の切替・確定申告・起業準備</strong>など期限のある手続きが続きます。下のフェーズ表で、いま自分が「確認すべきこと（左）」と「実施すべきこと（右）」を確認してください。詳細は各ジャンルのカードにリンクしています。</p>
-
-  <div class="road">
-    <div class="phase">
-      <div class="phase-h"><span class="pn">0</span><b>着任前〜着任直後</b><span class="per">〜着任後おおむね1か月</span></div>
-      <div class="phase-cols">
-        <div class="pcol chk"><div class="ph-t">✓ 確認すること</div><ul>
-          <li>自分は<strong>雇用型／委託型</strong>のどちらか（保険・税・副業が変わる）</li>
-          <li>契約内容・活動費の使い方ルール・報告様式</li>
-          <li>住居、活動拠点</li>
-        </ul></div>
-        <div class="pcol act"><div class="ph-t">▶ 実施すること</div><ul>
-          <li><strong>住民票の異動</strong>（活動地域内へ）</li>
-          <li>（委託型）<strong>開業届</strong>＋<strong>青色申告承認申請書</strong>を<strong>開業から2か月以内</strong>に提出</li>
-          <li>（委託型）健康保険・年金の切替（国保・国民年金へ）</li>
-          <li>事業用口座・会計ソフトの準備</li>
-        </ul></div>
-      </div>
-    </div>
-
-    <div class="phase">
-      <div class="phase-h"><span class="pn">1</span><b>1年目：基盤づくり</b><span class="per">着任〜12か月</span></div>
-      <div class="phase-cols">
-        <div class="pcol chk"><div class="ph-t">✓ 確認すること</div><ul>
-          <li>ミッションの具体像・成果イメージのすり合わせ</li>
-          <li>活動費で対象になる経費／ならない経費</li>
-        </ul></div>
-        <div class="pcol act"><div class="ph-t">▶ 実施すること</div><ul>
-          <li>活動計画の遂行、地域・住民との関係づくり</li>
-          <li>領収書・帳簿の管理を開始（経費は買う前に担当へ確認）</li>
-          <li>（委託型）翌年2/16〜3/15に<strong>初めての確定申告</strong></li>
-        </ul></div>
-      </div>
-    </div>
-
-    <div class="phase">
-      <div class="phase-h"><span class="pn">2</span><b>2年目：本格活動と準備</b><span class="per">13〜24か月</span></div>
-      <div class="phase-cols">
-        <div class="pcol chk"><div class="ph-t">✓ 確認すること</div><ul>
-          <li>任期後の進路（起業／就業／事業承継）</li>
-          <li><strong>5年延長特例</strong>の対象になりうるか（地場産業・起業/承継）</li>
-          <li><strong>起業支援補助金</strong>の要件（任期2年目から対象）</li>
-        </ul></div>
-        <div class="pcol act"><div class="ph-t">▶ 実施すること</div><ul>
-          <li>事業アイデアの試作・テスト販売</li>
-          <li>ビジネスプランの磨き上げ（よろず支援拠点・公庫に相談）</li>
-          <li>（延長を希望する場合）活動計画を準備。<strong>延長開始の6か月前まで</strong>に自治体経由で国へ提出が必要</li>
-        </ul></div>
-      </div>
-    </div>
-
-    <div class="phase">
-      <div class="phase-h"><span class="pn">3</span><b>3年目：任期終了に向けて</b><span class="per">25〜36か月</span></div>
-      <div class="phase-cols">
-        <div class="pcol chk"><div class="ph-t">✓ 確認すること</div><ul>
-          <li>起業支援補助金の申請時期（任期終了後1年以内まで）</li>
-          <li>業種の許認可（飲食=営業許可、宿泊=旅館業 等）</li>
-          <li>翌年にかかる住民税・国保（前年所得ベース）</li>
-        </ul></div>
-        <div class="pcol act"><div class="ph-t">▶ 実施すること</div><ul>
-          <li>開業準備の本格化・販路づくり・補助金申請</li>
-          <li>（延長する場合）延長手続き</li>
-          <li>定住の住まいを確保</li>
-        </ul></div>
-      </div>
-    </div>
-
-    <div class="phase">
-      <div class="phase-h"><span class="pn">4</span><b>任期終了後：定住・起業</b><span class="per">卒隊後</span></div>
-      <div class="phase-cols">
-        <div class="pcol chk"><div class="ph-t">✓ 確認すること</div><ul>
-          <li>雇用保険の有無（委託型はなし＝収入を自分で確保）</li>
-          <li>任期終了年分の確定申告</li>
-        </ul></div>
-        <div class="pcol act"><div class="ph-t">▶ 実施すること</div><ul>
-          <li>起業・就業・事業承継の実行</li>
-          <li>補助金の実績報告、定住</li>
-        </ul></div>
-      </div>
-    </div>
-  </div>
-  <div class="note warn"><span class="nl">期限に注意</span>「開業から2か月以内（青色申告）」「延長は開始6か月前まで」「起業支援補助金は任期終了後1年以内」など、<strong>期限のある手続き</strong>は早めの準備が肝心です。詳しくは各ジャンルのカードをご確認ください。</div>
-  ${refs([R.soumuNavi,R.soumuFaq,R.chiba])}`
-},
-
-/* ---------- 制度の基本 ---------- */
-{
-  cat:"kihon", title:"地域おこし協力隊とは（制度の全体像）",
-  summary:"都市部から条件不利地域に移住し、地域協力活動を行いながら定住・定着をめざす、総務省の制度です。",
-  tags:["制度","総務省","定義","定住率","隊員数","委嘱","条件不利地域","目標","2009"],
-  body:`
-  <h4>制度の目的</h4>
-  <p>地域おこし協力隊は、都市地域から条件不利地域に<strong>住民票を異動</strong>し、生活の拠点を移した人を自治体が「地域おこし協力隊員」として<strong>委嘱</strong>する制度です。隊員は一定期間その地域に住み、地域ブランドや地場産品の開発・販売・PR、農林水産業への従事、住民の生活支援などの「地域協力活動」を行いながら、定住・定着をめざします。2009年度（平成21年度）に総務省が創設しました。</p>
-  <h4>規模と実績（最新）</h4>
-  <ul>
-    <li>令和6年度の隊員数は全国で<strong>7,910名</strong>、受入自治体は約<strong>1,180団体</strong>。</li>
-    <li>任期終了者の<strong>約7割</strong>が活動地域に定住。</li>
-    <li>国は<strong>令和8年度までに現役隊員10,000人</strong>を目標に掲げています。</li>
-  </ul>
-  <div class="note new"><span class="nl">千葉県の体制</span>千葉県は令和6年1月に<strong>千葉県地域おこし協力隊ネットワーク</strong>を設置し、県内で活動する隊員・市町村を広域的に支援しています。</div>
-  ${refs([R.soumuNavi,R.join,R.chiba,R.soumuData])}`
-},
-{
-  cat:"kihon", title:"活動分野とミッションの考え方",
-  summary:"一次産業、商品開発、観光PR、空き家対策、デジタル支援など。活動は自治体ごとのミッションに沿って進めます。",
-  tags:["活動内容","ミッション","農業","観光","商品開発","空き家","デジタル","PR","SNS"],
-  body:`
-  <h4>主な活動分野</h4>
-  <p>活動内容は地域によってさまざまで、一次産業への従事、特産品を活かした商品開発、観光・移住PR、住民の生活支援、交流の場づくり、デジタル化支援などがあります。「空き家対策」ひとつでも、調査・所有者交渉からSNS発信まで複数の役割が組み合わさることが少なくありません。</p>
-  <h4>「ミッション型」と自由度</h4>
-  <p>多くの自治体では、取り組んでほしい課題を<strong>ミッション</strong>として示します。何を・誰のために・どんな成果をめざすのかを受入担当者とこまめにすり合わせることが、活動のしやすさと任期後の進路づくりの両方につながります。</p>
-  ${refs([R.join,R.chibaLife])}`
-},
-
-/* ---------- 任期・制度改正 ---------- */
-{
-  cat:"ninki", title:"任期は「概ね1～3年」｜令和8年度から最長5年へ延長可能に",
-  summary:"通常任期は1～3年。令和8年度の改正で、地場産業に従事し起業・事業承継する隊員は最長5年まで延長できる特例が新設されました。",
-  tags:["任期","5年","延長","特例","令和8年度","2026","制度改正","地場産業","起業","事業承継","活動計画","6か月前"],
-  body:`
-  <h4>基本の任期</h4>
-  <p>地域おこし協力隊の任期は<strong>概ね1年以上3年以下</strong>です。1年ごとに更新し、最長3年というのが従来の原則でした。</p>
-
-  <h4>【令和8年度・新設】最長5年への延長特例</h4>
-  <p>総務省は令和8年度（2026年度）から、<strong>地場産業等に従事し、任期終了後に起業・事業承継をめざす隊員</strong>を対象に、任期を<strong>最長5年</strong>まで延長できる特例を新設しました。延長期間の上限は2年で、対象とする分野は<strong>各自治体が判断</strong>します。</p>
-
-  <figure>
-    <div class="fig">
-      <div class="timeline">
-        <div class="tl-seg tl-base"><b>1年目</b>着任・基礎</div>
-        <div class="tl-seg tl-base"><b>2年目</b>本格活動</div>
-        <div class="tl-seg tl-base"><b>3年目</b>定住準備</div>
-        <div class="tl-seg tl-ext"><b>4年目</b>特例</div>
-        <div class="tl-seg tl-ext"><b>5年目</b>特例</div>
-      </div>
-      <div class="tl-labels"><span>従来の任期（最長3年）</span><span>延長特例（最大＋2年）</span></div>
-    </div>
-    <figcaption>図：任期のイメージ。延長特例は「地場産業に従事し、起業・事業承継する隊員」が対象。</figcaption>
-  </figure>
-
-  <h4>延長の要件</h4>
-  <ul>
-    <li>任期終了後に<strong>起業する場合は、新たに1人以上を雇用</strong>することが要件。</li>
-    <li><strong>事業承継の場合は、雇用人数の維持</strong>を求められます。</li>
-    <li>必要な設備や従業員の雇用予定などを示した<strong>活動計画</strong>を作成し、受入自治体に提出。自治体が計画内容と延長の必要性を確認します。</li>
-  </ul>
-
-  <h4>手続きの流れ</h4>
-  <div class="steps">
-    <div class="step"><span class="st">活動計画を作成</span><p>必要な設備・従業員の雇用予定などを盛り込みます。</p></div>
-    <div class="step"><span class="st">受入自治体へ提出・確認</span><p>自治体が内容と延長の必要性を確認します。</p></div>
-    <div class="step"><span class="st">延長開始の6か月前までに総務省へ提出</span><p>自治体から国へ提出する必要があります。<strong>早めの準備</strong>を。</p></div>
-  </div>
-
-  <div class="note warn"><span class="nl">早めの相談を</span>延長を希望する場合は、要件確認・活動計画づくり・自治体内の調整に時間がかかります。延長開始の<strong>6か月前まで</strong>の国への提出に間に合うよう、遅くとも2年目のうちに各市町村の担当課へ相談してください。具体的な提出スケジュールは自治体ごとに異なります。</div>
-  ${refs([R.soumuDocs,R.soumuNavi,R.soumuFaq])}`
-},
-{
-  cat:"ninki", title:"おためし・インターン制度（着任前のミスマッチ防止）",
-  summary:"本格着任の前に、短期間の体験で地域との相性を確かめる仕組みです。",
-  tags:["おためし","インターン","ミスマッチ","体験","着任前"],
-  body:`
-  <h4>2つの体験プログラム</h4>
-  <ul>
-    <li><strong>おためし地域おこし協力隊</strong>：2泊3日以上の地域協力活動の体験。受入地域とのマッチングを図ります。</li>
-    <li><strong>地域おこし協力隊インターン</strong>：より長めの期間、活動を体験するプログラム（自治体が用意）。</li>
-  </ul>
-  <p>いずれも、応募者・受入地域・自治体の三者のミスマッチを防ぐための仕組みです。着任前後の不安は、サポートデスクにも相談できます。</p>
-  ${refs([R.join,R.chibaLife])}`
-},
-
-/* ---------- 活動費・報酬 ---------- */
-{
-  cat:"okane", title:"活動費・報酬の全体像（特別交付税措置の上限）",
-  summary:"国の特別交付税により、隊員1人あたり年間最大520万円（報償費等320万円＋その他活動経費200万円）が措置されます。",
-  tags:["活動費","報酬","報償費","520万円","320万円","200万円","特別交付税","上限","給料","財源"],
-  body:`
-  <h4>財源は「特別交付税」</h4>
-  <p>隊員の報酬や活動経費は、自治体が国から受け取る<strong>特別交付税</strong>で賄われています。総務省は隊員1人あたり<strong>年間最大520万円</strong>を措置の上限としています。</p>
-
-  <figure>
-    <div class="fig">
-      <div class="moneybar">
-        <div class="mb-seg mb-1" style="flex:320"><b>報償費等</b>320万円</div>
-        <div class="mb-seg mb-2" style="flex:200"><b>その他活動経費</b>200万円</div>
-      </div>
-      <div class="moneytotal">上限合計 <b>520万円</b> ／人・年</div>
-    </div>
-    <figcaption>図：活動経費の上限イメージ。報償費等を増やすとその他経費の枠が減り、合計520万円が上限。</figcaption>
-  </figure>
-
-  <h4>内訳の考え方</h4>
-  <ul>
-    <li><strong>報償費等（最大320万円）</strong>：隊員の活動の対価。専門性の高いスキル・経験や交通条件によっては最大420万円まで弾力化できますが、その場合も合計520万円が上限です。</li>
-    <li><strong>その他活動経費（最大200万円）</strong>：住居・活動用車両の借上費、活動旅費、作業道具・消耗品費、関係者間の調整経費、研修費、空き家・空き店舗の改修費など。</li>
-  </ul>
-  <div class="note new"><span class="nl">令和8年度の動き</span>国は令和8年度目標として、<strong>報償費等の上限を320万円→350万円</strong>、<strong>募集等経費を300万円→350万円／団体</strong>へ引き上げる方針を示しています。実際の支給額は自治体の予算・規定によります。</div>
-  <div class="note"><span class="nl">ポイント</span>「520万円が手取りでもらえる」わけではありません。報酬部分と経費部分は別物で、経費は使途が限られています。月給の額や活動費の使いやすさは自治体ごとに大きく異なるため、募集要項・契約で確認しましょう。</div>
-  ${refs([R.soumuNavi,R.soumuFaq,R.joinqa])}`
-},
-{
-  cat:"okane", title:"活動費（経費）に使えるもの・使えないもの",
-  summary:"活動費は隊員が自由に使えるお金ではなく、公共の利益に資する経費の精算です。私物化はできません。",
-  tags:["活動費","経費","使える","使えない","精算","家賃","車両","ガソリン","按分","NG"],
-  body:`
-  <h4>対象になりやすい経費の例</h4>
-  <ul>
-    <li>住居・活動用車両の借上費、車両燃料費</li>
-    <li>活動旅費・移動費、研修・セミナー参加費</li>
-    <li>作業道具・消耗品費、PC等のリース費</li>
-    <li>住民との意見交換会・活動報告会の費用</li>
-    <li>定住に向けた研修・資格取得、試作品の原材料費 など</li>
-  </ul>
-  <h4>原則使えないもの</h4>
-  <ul>
-    <li>活動と関係のない私的な支出、隊員の生活費そのもの</li>
-    <li>契約解除後に隊員個人の所有物として残るもの（自治体の判断による）</li>
-  </ul>
-  <div class="note warn"><span class="nl">トラブルになりやすい点</span>「経費だと思って買ったら認められなかった」は協力隊あるあるです。判断に迷う支出は、<strong>買う前に</strong>受入担当者に確認するのが鉄則。自治体によっては精算書・報告書の提出が求められます。</div>
-  ${refs([R.joinqa,R.soumuFaq])}`
-},
-
-/* ---------- 雇用形態 ---------- */
-{
-  cat:"koyou", title:"雇用型と委託型の違い（最重要・必ず確認）",
-  summary:"自治体に雇用される「雇用型（会計年度任用職員）」と、業務委託で個人事業主として働く「委託型」があり、保険・税・副業の扱いが大きく異なります。",
-  tags:["雇用形態","雇用型","委託型","会計年度任用職員","個人事業主","業務委託","公務員","社会保険","副業","比較"],
-  body:`
-  <h4>2つの形態</h4>
-  <p>協力隊の働き方は、大きく<strong>雇用型</strong>と<strong>委託型</strong>に分かれます。どちらになるかで社会保険・税金・副業の自由度がまるごと変わるため、<strong>応募・契約の前に必ず確認</strong>してください。全国では雇用型が主流（約8割）、委託型（個人事業主）が約23％、民間企業等への雇用が約1割です。</p>
-
-  <div class="scroll">
-  <table class="tbl">
-    <thead><tr><th>比較項目</th><th>雇用型（会計年度任用職員）</th><th>委託型（個人事業主）</th></tr></thead>
-    <tbody>
-      <tr><th>契約</th><td>自治体に任用（地方公務員）</td><td>自治体と業務委託契約</td></tr>
-      <tr><th>受け取るお金</th><td>給与・報酬（給与所得）</td><td>業務委託の報酬（事業所得＝売上）</td></tr>
-      <tr><th>健康保険</th><td>健康保険（自治体と折半）</td><td class="no">国民健康保険（全額自己負担）</td></tr>
-      <tr><th>年金</th><td>厚生年金</td><td class="no">国民年金（全額自己負担）</td></tr>
-      <tr><th>雇用保険・労災</th><td class="yes">あり</td><td class="no">原則なし</td></tr>
-      <tr><th>副業</th><td class="no">原則制限あり（地方公務員法）</td><td class="yes">比較的自由（契約による）</td></tr>
-      <tr><th>確定申告</th><td>原則年末調整（副業等で必要な場合あり）</td><td class="yes">必須（青色申告で控除も）</td></tr>
-      <tr><th>働き方</th><td>勤務時間・服務の定めあり</td><td>裁量が大きい（契約に基づく）</td></tr>
-      <tr><th>任期後</th><td>雇用保険の受給対象になりうる</td><td>雇用保険なし＝収入は自分で確保</td></tr>
-    </tbody>
-  </table>
-  </div>
-  <div class="note"><span class="nl">選び方の目安</span>手厚い保険と安定を重視するなら雇用型、任期中から副業・起業準備を積極的に進めたいなら委託型が向く場面があります。形態は<strong>自治体が定めるもの</strong>で応募者が選べないことも多いため、募集要項で確認しましょう（自治体ごとの取扱いは「自治体別の個別情報」も参照）。</div>
-  ${refs([R.joinqa,R.join])}`
-},
-
-/* ---------- 税金・社会保険 ---------- */
-{
-  cat:"zeikin", title:"確定申告の基本（委託型は必須）",
-  summary:"委託型は自分で確定申告が必要。報酬は「売上（事業所得）」として申告し、源泉徴収された税は申告で精算します。",
-  tags:["確定申告","委託型","売上","事業所得","源泉徴収","2月","3月","e-Tax","個人事業主","税金"],
-  body:`
-  <h4>委託型は「自分で申告」</h4>
-  <p>会社員時代の年末調整と違い、委託型（個人事業主）の隊員は<strong>自分で確定申告</strong>を行います。自治体から受け取る業務委託の報酬は、給与ではなく<strong>事業所得（売上）</strong>として扱うのが一般的です。</p>
-  <ul>
-    <li>申告期間は原則<strong>毎年2月16日～3月15日</strong>。</li>
-    <li>報酬から源泉徴収されている場合は、<strong>源泉前の金額で売上を計上</strong>し、引かれた源泉税は確定申告で精算（納税額から控除）します。</li>
-    <li>活動費（経費精算分）は、隊員が自由に使えるお金ではないため、原則として個人の所得には含めません。</li>
-  </ul>
-  <div class="note warn"><span class="nl">よくある誤解</span>自治体から「源泉徴収票」が発行されている場合は、実態が給与とみなされ<strong>給与所得</strong>として申告すべきケースがあります。支払側の処理（報酬か給与か）に合わせる必要があるため、契約書と書類の種類を必ず確認してください。判断に迷う場合は税務署・税理士へ。</div>
-  ${refs([R.ntaKakutei,R.nta,R.yorozuChiba])}`
-},
-{
-  cat:"zeikin", title:"青色申告と開業届（最大65万円控除）",
-  summary:"開業届と青色申告承認申請書を期限内に出せば、青色申告特別控除（最大65万円）や赤字の繰越が使えます。",
-  tags:["青色申告","開業届","65万円","控除","赤字","繰越","複式簿記","会計ソフト","節税"],
-  body:`
-  <h4>2つの届出</h4>
-  <ul>
-    <li><strong>個人事業の開業・廃業等届出書（開業届）</strong>：事業開始から原則1か月以内に税務署へ。</li>
-    <li><strong>青色申告承認申請書</strong>：青色申告をしたい年の3月15日まで、または<strong>開業から2か月以内</strong>に提出。</li>
-  </ul>
-  <h4>青色申告のメリット</h4>
-  <ul>
-    <li><strong>青色申告特別控除 最大65万円</strong>（複式簿記＋e-Tax等の要件を満たす場合）。所得から差し引けるため節税効果があります。</li>
-    <li>赤字の繰越が可能。1年目はPC・備品・車両関連で赤字になりやすく、要件を満たせば翌年以降の黒字と相殺できます。</li>
-  </ul>
-  <div class="note"><span class="nl">続けるコツ</span>クラウド会計ソフトで銀行口座・クレカを連携しておくと、日々の記帳が現実的に回せます。確定申告シーズンは混み合うので、早めの着手がラクです。</div>
-  ${refs([R.ntaAo,R.nta])}`
-},
-{
-  cat:"zeikin", title:"国民健康保険・国民年金（委託型は全額自己負担）",
-  summary:"委託型は国保・国民年金に自分で加入し、全額自己負担。国保料は前年所得で決まる点に注意が必要です。",
-  tags:["国民健康保険","国保","国民年金","社会保険","委託型","全額自己負担","前年所得","保険料"],
-  body:`
-  <h4>委託型の社会保険</h4>
-  <p>委託型（個人事業主）は、<strong>国民健康保険</strong>と<strong>国民年金</strong>に自分で加入し、保険料は全額自己負担です（雇用型のような労使折半はありません）。会社を退職して着任する場合は、前職の健康保険からの切替手続きが必要です。</p>
-  <div class="note warn"><span class="nl">タイミングの注意</span>国民健康保険料は<strong>前年の所得</strong>をもとに計算されます。着任1年目は前職の所得で保険料が高めに出ることがあり、逆に1年目が低所得・赤字でも、その影響は翌年度の保険料に反映されます。資金繰りに織り込んでおきましょう。国保・年金の手続きは<strong>住民登録した市町村の窓口・年金事務所</strong>で行います。</div>
-  <p>雇用型（会計年度任用職員）は、健康保険・厚生年金・雇用保険・労災に加入できます。</p>
-  ${refs([R.joinqa])}`
-},
-{
-  cat:"zeikin", title:"税金の年間スケジュール（支払い時期の目安）",
-  summary:"確定申告は2～3月、住民税の通知は6月ごろ。所得税・住民税・国保・年金の支払い時期を一覧で確認できます。",
-  tags:["税金","スケジュール","支払い時期","住民税","所得税","6月","納付","予定納税","いつ"],
-  body:`
-  <h4>1年の流れ（委託型・個人事業主の目安）</h4>
-  <figure>
-    <div class="fig">
-      <div class="yearline">
-        <div class="ym"><div class="m">1～2月</div><div class="d"><b>帳簿の整理・申告準備</b>。前年分の領収書・売上を確定。</div></div>
-        <div class="ym"><div class="m">2/16～3/15</div><div class="d"><b>確定申告（所得税）</b>。納付も原則この期間内（口座振替は4月引落の場合あり）。</div></div>
-        <div class="ym"><div class="m">6月ごろ</div><div class="d"><b>住民税の通知</b>。前年所得をもとに課税。普通徴収は年4回（6月・8月・10月・翌1月など）で納付。</div></div>
-        <div class="ym"><div class="m">6月ごろ～</div><div class="d"><b>国民健康保険料の通知・納付開始</b>（前年所得ベース）。</div></div>
-        <div class="ym"><div class="m">通年</div><div class="d"><b>国民年金保険料</b>を毎月（または前納で）納付。</div></div>
-        <div class="ym"><div class="m">7月・11月</div><div class="d"><b>予定納税</b>（前年の所得税が一定額以上の場合）。</div></div>
-      </div>
-    </div>
-    <figcaption>図：個人事業主の税・保険の年間目安。市町村により納期は異なります。</figcaption>
-  </figure>
-  <div class="note"><span class="nl">資金繰りのコツ</span>住民税・国保は「前年所得」で後から効いてきます。任期2～3年目や任期終了直後に前年の高い所得分の請求が来ることがあるため、納税用の資金を別に取り分けておくと安心です。</div>
-  <p>雇用型は給与から所得税・住民税・社会保険料が天引きされ、原則は年末調整で完結します（副業等があれば確定申告が必要な場合があります）。</p>
-  ${refs([R.ntaKakutei,R.nta])}`
-},
-{
-  cat:"zeikin", title:"消費税・インボイスの考え方",
-  summary:"開業当初は免税事業者が一般的。取引先との関係でインボイス登録を検討する場面があります。",
-  tags:["消費税","インボイス","免税事業者","適格請求書","登録","1000万円"],
-  body:`
-  <h4>基本</h4>
-  <p>開業して間もない個人事業主は、原則として<strong>消費税の免税事業者</strong>から始まることが一般的です（基準期間の課税売上が1,000万円以下など）。</p>
-  <h4>インボイス（適格請求書）の検討</h4>
-  <p>取引先が課税事業者で適格請求書の発行を求められる場合は、<strong>インボイス発行事業者の登録</strong>を検討します。登録すると消費税の申告・納税義務が生じるため、取引相手・売上規模をふまえて判断が必要です。迷う場合は税務署・税理士・よろず支援拠点に相談しましょう。</p>
-  ${refs([R.nta,R.yorozuChiba])}`
-},
-
-/* ---------- 法律・服務・コンプラ ---------- */
-{
-  cat:"hou", title:"雇用型に適用される地方公務員法と服務",
-  summary:"雇用型（会計年度任用職員）は地方公務員。守秘義務・職務専念義務・営利企業従事制限（副業制限）などが適用されます。",
-  tags:["地方公務員法","服務","守秘義務","副業","営利企業","職務専念","信用失墜","政治的行為","懲戒","会計年度任用職員"],
-  body:`
-  <h4>会計年度任用職員＝地方公務員</h4>
-  <p>雇用型の隊員は一般職の会計年度任用職員として任用され、地方公務員法が適用されます。主に次の服務上の規定がかかります。</p>
-  <ul>
-    <li>服務の宣誓／法令等・上司の職務命令に従う義務</li>
-    <li>信用失墜行為の禁止／守秘義務（秘密を守る義務）</li>
-    <li>職務に専念する義務／政治的行為の制限／争議行為等の禁止</li>
-    <li><strong>営利企業への従事等の制限（いわゆる副業制限）</strong></li>
-  </ul>
-  <p>違反には懲戒処分（戒告・減給・停職・免職）の対象になり得ます。副業を考えている場合は、事前に任命権者の許可など手続きの要否を確認してください。</p>
-  <div class="note"><span class="nl">委託型の場合</span>委託型は公務員ではないため指揮命令関係はありませんが、<strong>業務委託契約の内容</strong>（守秘義務、報告義務、活動範囲など）に従う必要があります。契約書をよく読み込みましょう。</div>
-  ${refs([R.soumuDocs,R.soumuNavi])}`
-},
-{
-  cat:"hou", title:"地域要件（住民票の移動と対象地域）",
-  summary:"3大都市圏など都市地域から条件不利地域へ住民票を移すことが、特別交付税措置の対象要件です。",
-  tags:["地域要件","住民票","条件不利地域","3大都市圏","転入","推進要綱","対象"],
-  body:`
-  <h4>住民票の移動が前提</h4>
-  <p>地域おこし協力隊推進要綱では、特別交付税措置の対象となる隊員について「生活の拠点を3大都市圏をはじめとする都市地域等から、過疎・山村・離島・半島等の地域に移し、住民票を異動させた者」という<strong>地域要件</strong>が設けられています。</p>
-  <p>着任にあたっては、速やかに活動地域内へ住民票を移すことが求められます。転出地と転入地の組み合わせで対象になるかが決まるため、詳細は総務省の「地域要件確認表」や各市町村の担当課で確認してください。</p>
-  ${refs([R.soumuFaq,R.soumuNavi])}`
-},
-
-/* ---------- 起業・事業承継 ---------- */
-{
-  cat:"kigyou", title:"起業支援補助金（最大100万円）",
-  summary:"任期2年目から任期終了後1年以内に活動地域で起業・事業承継する隊員に、最大100万円が補助されます。",
-  tags:["起業","起業支援補助金","100万円","事業承継","補助金","返済不要","設備費","要件","任期2年目"],
-  body:`
-  <h4>制度の概要</h4>
-  <p>地域おこし協力隊員（隊員であった人を含む）が、<strong>任期2年目から任期終了後1年以内</strong>に活動地域と同一市町村内で起業・事業承継する場合、その経費に対して<strong>1人あたり100万円を上限</strong>に特別交付税措置を活用した補助が受けられます（自治体が交付要綱を定めて運用）。</p>
-  <h4>主な要件（自治体により異なる）</h4>
-  <ul>
-    <li>その地域に住所と活動拠点を置き、定住して事業を継続する見込みがあること</li>
-    <li>事業内容が<strong>地域の活性化に資する</strong>ものであること（活動内容との関連が求められる場合あり）</li>
-    <li>市税等の滞納がないこと、暴力団関係者でないこと</li>
-    <li>1人につき1年度限り（雇用要件を満たす場合に増額となる自治体もあり）</li>
-  </ul>
-  <h4>対象になりやすい経費の例</h4>
-  <p>設備費・備品費・土地建物の賃借料、法人登記費用、知的財産登録費用、マーケティング費用、技術指導の受入費用 など。</p>
-  <div class="note warn"><span class="nl">注意</span>銀行借入と違い返済不要なのが利点ですが、「起業すれば必ずもらえる」ものではなく、地域活性化への寄与が重視されます。自己都合での早期離脱などで返還を求められる場合もあります。<strong>補助金の有無・上限・要綱・様式は市町村ごとに異なります</strong>（「自治体別の個別情報」で確認）。</div>
-  ${refs([R.soumuFaq,R.soumuNavi])}`
-},
-{
-  cat:"kigyou", title:"起業前に押さえる準備（事業計画・許認可・資金）",
-  summary:"事業計画、資金計画、許認可の確認、会計体制づくりが起業準備の基本です。任期中から少しずつ進めましょう。",
-  tags:["起業準備","事業計画","資金計画","許認可","営業許可","旅館業","飲食","会計","ノウハウ","学ぶ"],
-  body:`
-  <h4>起業準備のステップ</h4>
-  <div class="steps">
-    <div class="step"><span class="st">事業の核を決める</span><p>誰の・どんな課題を・どう解決して対価を得るか。地域資源や活動経験との結びつきが、補助金・周囲の支援を得やすくします。</p></div>
-    <div class="step"><span class="st">事業計画・資金計画をつくる</span><p>売上・原価・固定費・必要資金と回収見込みを数字に。創業計画書はそのまま融資・補助金の申請にも使えます。</p></div>
-    <div class="step"><span class="st">許認可・法規制を確認</span><p>飲食は営業許可、宿泊は旅館業法、酒類販売は免許など、業種ごとの許認可を着手前に確認。</p></div>
-    <div class="step"><span class="st">届出・会計体制を整える</span><p>開業届・青色申告承認申請書を提出し、会計ソフトで記帳を開始。インボイス登録の要否も検討。</p></div>
-    <div class="step"><span class="st">販路・発信を育てる</span><p>任期中の活動でできた地域・顧客とのつながりが、起業後の最初の販路になります。</p></div>
-  </div>
-  <h4>任期中だからできること</h4>
-  <p>地域になじみ、住民との信頼関係を築いてから起業できるのは、見知らぬ土地でいきなり起業するより大きな強みです。任期中に小さく試作・テスト販売をして反応を見ておくと、起業後の立ち上がりがスムーズになります。</p>
-  ${refs([R.yorozuChiba,R.jfc,R.soumuFaq])}`
-},
-{
-  cat:"kigyou", title:"起業に使える支援メニュー（補助金以外）",
-  summary:"日本政策金融公庫の融資優遇、よろず支援拠点の無料経営相談、ビジネスプランの磨き上げ、段階別研修などがあります。",
-  tags:["融資","日本政策金融公庫","よろず支援拠点","経営相談","ビジネスプラン","研修","ステップアップ","支援"],
-  body:`
-  <h4>使える主な支援</h4>
-  <ul>
-    <li><strong>日本政策金融公庫の融資優遇</strong>：協力隊として活動した地域で新規開業する隊員等を対象に、新規開業・スタートアップ支援資金等で<strong>貸付利率を基準利率より0.4％（過疎地域で開業する場合は0.65％）引下げ</strong>る措置があります。</li>
-    <li><strong>よろず支援拠点</strong>：国が各都道府県に設置する無料の経営相談所。<strong>任期中・起業後、何度でも無料</strong>。千葉県内は千葉県よろず支援拠点へ。</li>
-    <li><strong>ビジネスプランの磨き上げ</strong>：専門家のアドバイスで事業プランをブラッシュアップ。優れたプランには現地でのサポートも。</li>
-    <li><strong>段階別研修</strong>：初任者研修・ステップアップ研修など、経験に応じて起業ノウハウを学べます。</li>
-  </ul>
-  <div class="note new"><span class="nl">令和8年度の強化</span>5年延長特例の新設とあわせて、<strong>起業・事業承継支援の特別交付税措置が拡充</strong>され、全国ネットワークを通じた交流・ノウハウ共有も進められています。</div>
-  ${refs([R.jfc,R.yorozuChiba,R.yorozu,R.soumuFaq])}`
-},
-
-/* ---------- 活動の心構え ---------- */
-{
-  cat:"kokoro", title:"隊員に求められること・つまずかないために",
-  summary:"地域協力活動の遂行に加え、住民との信頼づくりと「報・連・相」が活動を支えます。困りごとは早めに相談を。",
-  tags:["心構え","求められること","信頼関係","報連相","ミスマッチ","トラブル","定住"],
-  body:`
-  <h4>大切にしたいこと</h4>
-  <ul>
-    <li><strong>地域協力活動の遂行</strong>：ミッションに沿って成果を出すこと。</li>
-    <li><strong>住民との信頼関係づくり</strong>：丁寧なコミュニケーションが活動の土台です。</li>
-    <li><strong>定住に向けた準備</strong>：任期後の仕事・住まいを少しずつ整える。</li>
-    <li><strong>報告・連絡・相談</strong>：活動費の承認や調整は担当者を通して進むため、関係を良好に保つことが結果的に活動のしやすさにつながります。</li>
-  </ul>
-  <div class="note warn"><span class="nl">トラブルは一人で抱えない</span>地域住民とのすれ違いや活動の悩みは、まず受入担当者や経験者に相談を。解決が難しいときは「地域おこし協力隊サポートデスク」や千葉県地域おこし協力隊ネットワークなど第三者にも相談できます。体調を崩したときも無理をせず、早めに担当へ報告しましょう。</div>
-  ${refs([R.joinqa,R.chiba])}`
-},
-
-/* ---------- 相談・サポート窓口 ---------- */
-{
-  cat:"soudan", title:"相談先・サポート窓口の一覧（千葉県内向け）",
-  summary:"各市町村の担当課、千葉県のネットワーク、サポートデスク、千葉県よろず支援拠点など、目的別の相談先です。",
-  tags:["相談","サポートデスク","窓口","全国ネットワーク","よろず支援拠点","税務署","年金事務所","問い合わせ","千葉県"],
-  body:`
-  <h4>目的別の相談先</h4>
-  <div class="scroll">
-  <table class="tbl">
-    <thead><tr><th>相談したいこと</th><th>主な窓口</th></tr></thead>
-    <tbody>
-      <tr><th>活動・契約・活動費</th><td>活動先市町村の担当課（「自治体別の個別情報」で選択）</td></tr>
-      <tr><th>県域の連携・定着支援</th><td>千葉県地域おこし協力隊ネットワーク（千葉県）</td></tr>
-      <tr><th>活動全般の悩み・不安</th><td>地域おこし協力隊サポートデスク（JOIN運営）／全国ネットワーク</td></tr>
-      <tr><th>起業・経営</th><td>千葉県よろず支援拠点、日本政策金融公庫</td></tr>
-      <tr><th>税金・確定申告</th><td>所轄の税務署、税理士</td></tr>
-      <tr><th>国保・住民税</th><td>住民登録した市町村の担当課</td></tr>
-      <tr><th>国民年金</th><td>年金事務所</td></tr>
-    </tbody>
-  </table>
-  </div>
-  <div class="note new"><span class="nl">まずはここへ</span>活動先での具体的な取扱いは<strong>各市町村の担当課</strong>へ。県域の制度・ネットワークは<strong>千葉県</strong>、全国共通の制度相談は<strong>サポートデスク</strong>が対応します。</div>
-  ${refs([R.chiba,R.join,R.chibaLife,R.yorozuChiba])}`
-},
-
-/* ============================================================
-   自治体別の個別情報（選択した自治体のみ表示・{M}に自治体名を差込）
-   ============================================================ */
-{
-  cat:"muni", muni:true, title:"{M}の問い合わせ・担当窓口",
-  summary:"{M}で活動する隊員の担当窓口・連絡先です。〔　〕は自治体ごとに確認・記入が必要です。",
-  tags:["窓口","問い合わせ","担当課","連絡先","電話"],
-  body:`
-  <h4>{M}の担当窓口</h4>
-  <table class="tbl">
-    <tbody>
-      <tr><th>自治体</th><td>{M}（千葉県）</td></tr>
-      <tr><th>担当課</th><td><span class="ph">〔　地域おこし協力隊担当課を記入（例：企画政策課・地域振興課 等）　〕</span></td></tr>
-      <tr><th>電話</th><td><span class="ph">〔　担当課の電話番号を記入　〕</span></td></tr>
-      <tr><th>メール等</th><td><span class="ph">〔　問い合わせフォーム・メール等を記入　〕</span></td></tr>
-    </tbody>
-  </table>
-  <div class="note"><span class="nl">公式情報を確認</span>下のリンクから{M}の協力隊・移住情報（公式）を確認できます。連絡先が変わっている場合は公式ページの最新情報を優先してください。</div>
-  <div class="refs"><div class="rl">{M}の公式・関連情報</div>
-    <a href="https://www.google.com/search?q={Q}" target="_blank" rel="noopener">{M}の協力隊情報を調べる ${EXT}</a>
-    <a href="https://life-style.chiba.jp/" target="_blank" rel="noopener">千葉県移住ポータルで市町村を探す ${EXT}</a>
-    <a href="https://www.pref.chiba.lg.jp/shichou/chiikiokoshi/index.html" target="_blank" rel="noopener">千葉県 地域おこし協力隊 ${EXT}</a>
-  </div>`
-},
-{
-  cat:"muni", muni:true, title:"{M}の募集・活動分野",
-  summary:"{M}の募集状況や活動分野の記入欄です。最新の募集は公式ページで確認してください。",
-  tags:["募集","活動分野","採用","募集要項"],
-  body:`
-  <h4>{M}の募集・活動分野</h4>
-  <table class="tbl">
-    <tbody>
-      <tr><th>募集状況</th><td><span class="ph">〔　募集中／募集予定／募集なし　を記入　〕</span></td></tr>
-      <tr><th>活動分野</th><td><span class="ph">〔　例：農業・観光・移住定住・空き家・PR 等を記入　〕</span></td></tr>
-      <tr><th>募集要項</th><td><span class="ph">〔　募集要項ページのURL・問い合わせ先を記入　〕</span></td></tr>
-    </tbody>
-  </table>
-  <div class="refs"><div class="rl">{M}の募集情報</div>
-    <a href="https://www.google.com/search?q={Q}%20募集" target="_blank" rel="noopener">{M}の募集情報を調べる ${EXT}</a>
-    <a href="https://www.iju-join.jp/prefectures/chiba/index.html" target="_blank" rel="noopener">JOIN 千葉県の募集 ${EXT}</a>
-  </div>`
-},
-{
-  cat:"muni", muni:true, title:"{M}の雇用形態・起業支援補助金",
-  summary:"{M}での雇用形態や起業支援補助金の有無を記入する欄です。自治体ごとに大きく異なります。",
-  tags:["雇用形態","委託型","雇用型","起業支援補助金","補助金","要綱"],
-  body:`
-  <h4>{M}の取扱い</h4>
-  <table class="tbl">
-    <tbody>
-      <tr><th>雇用形態</th><td><span class="ph">〔　雇用型／委託型／募集による　を記入　〕</span></td></tr>
-      <tr><th>起業支援補助金</th><td><span class="ph">〔　有／無・上限額（例：100万円）・要綱名を記入　〕</span></td></tr>
-      <tr><th>その他の支援</th><td><span class="ph">〔　住宅補助・定住支援金など独自支援があれば記入　〕</span></td></tr>
-    </tbody>
-  </table>
-  <div class="note warn"><span class="nl">必ず要綱で確認</span>起業支援補助金は<strong>制度を設けていない自治体もあり</strong>、上限額・対象経費・申請期限も異なります。{M}の交付要綱・担当課で最新の内容を確認してください。共通の制度概要は「起業・事業承継」ジャンルを参照。</div>
-  <div class="refs"><div class="rl">{M}の補助金・支援情報</div>
-    <a href="https://www.google.com/search?q={Q}%20起業支援補助金" target="_blank" rel="noopener">{M}の起業支援補助金を調べる ${EXT}</a>
-  </div>`
-},
-];
-
-/* ============================================================
-   描画・検索・自治体ロジック
-   ============================================================ */
-const catLabel = k => (CATS.find(c=>c.key===k)||{}).label || k;
-let activeCat = "all";
-let query = "";
-let selMuni = "";
-
-ITEMS.forEach(it=>{ it._search = (it.title+" "+it.summary+" "+(it.tags||[]).join(" ")).toLowerCase(); });
-
-const catsEl=document.getElementById("cats"), listEl=document.getElementById("list"),
-      cntEl=document.getElementById("cnt"), emptyEl=document.getElementById("empty"),
-      qEl=document.getElementById("q"), clearBtn=document.getElementById("clearBtn"),
-      resetBtn=document.getElementById("resetBtn"), muniSel=document.getElementById("muni"),
-      muniState=document.getElementById("munistate");
-
-/* 自治体プルダウン生成 */
-Object.keys(CHIBA).forEach(group=>{
-  const og=document.createElement("optgroup"); og.label=group+"（"+CHIBA[group].length+"）";
-  CHIBA[group].forEach(name=>{ const o=document.createElement("option"); o.value=name; o.textContent=name; og.appendChild(o); });
-  muniSel.appendChild(og);
-});
-
-function setMuniState(){
-  if(selMuni){
-    muniState.innerHTML='<span class="pin">📍 '+selMuni+'（千葉県）の情報を表示中</span>'+
-      '<button class="chg" id="chgBtn">変更</button>';
-    document.getElementById("chgBtn").onclick=()=>{ muniSel.focus(); };
-  }else{
-    muniState.innerHTML='<span>未選択：県・国の共通情報のみ表示中</span>';
-  }
-}
-muniSel.addEventListener("change", ()=>{
-  selMuni = muniSel.value;
-  setMuniState(); buildCats(); render();
-});
-
-/* カテゴリチップ */
-function visibleCount(key){
-  if(key==="all") return ITEMS.filter(it=>!it.muni || selMuni).length;
-  if(key==="muni") return ITEMS.filter(it=>it.cat==="muni").length;
-  return ITEMS.filter(i=>i.cat===key).length;
-}
-function buildCats(){
-  catsEl.innerHTML = CATS.map(c=>{
-    const cls = c.key==="muni" ? "cat muni" : "cat";
-    return `<button class="${cls}${c.key===activeCat?' active':''}" data-cat="${c.key}">
-      <span class="dot"></span>${c.label}<span class="n">${visibleCount(c.key)}</span></button>`;
-  }).join("");
-  catsEl.querySelectorAll(".cat").forEach(b=>{
-    b.onclick=()=>{ activeCat=b.dataset.cat; buildCats(); render(); };
-  });
-}
-
-function hi(text){
-  if(!query) return text;
-  try{ const re=new RegExp("("+query.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+")","gi"); return text.replace(re,"<mark>$1</mark>"); }
-  catch(e){ return text; }
-}
-const enc = s => encodeURIComponent(s);
-function fill(str){
-  if(!selMuni) return str;
-  return str.split("{M}").join(selMuni).split("{Q}").join(enc(selMuni+" 地域おこし協力隊"));
-}
-function matches(it){
-  if(it.muni && !selMuni) return false;          // 自治体未選択なら個別情報は非表示
-  const okCat = activeCat==="all" || it.cat===activeCat;
-  const okQ   = !query || it._search.includes(query);
-  return okCat && okQ;
-}
-
-function render(){
-  // 自治体別カテゴリで未選択のとき → 選択を促す
-  if(activeCat==="muni" && !selMuni){
-    listEl.innerHTML = `<div class="prompt"><b>自治体を選ぶと個別情報が表示されます</b>
-      ページ上部の<span class="arr">「参照する自治体」</span>から市町村を選択してください。<br>
-      窓口・募集・雇用形態・起業支援補助金などを、その自治体に絞って表示します。</div>`;
-    cntEl.textContent="0"; emptyEl.style.display="none"; return;
-  }
-
-  const found = ITEMS.filter(matches);
-  cntEl.textContent = found.length;
-  listEl.innerHTML = found.map(it=>{
-    const idx=ITEMS.indexOf(it);
-    const title = it.muni ? fill(it.title) : it.title;
-    const sum   = it.muni ? fill(it.summary) : it.summary;
-    const body  = it.muni ? fill(it.body) : it.body;
-    return `<div class="card${it.muni?' muniCard':''}" data-i="${idx}">
-      <div class="card-head" role="button" tabindex="0">
-        <div class="card-icon">${IC[it.cat]||IC.kihon}</div>
-        <div class="ht">
-          <span class="card-tag">${catLabel(it.cat)}</span>
-          <p class="card-title">${hi(title)}</p>
-          <p class="card-sum">${hi(sum)}</p>
-        </div>
-        <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
-      </div>
-      <div class="card-body">${body}</div>
-    </div>`;
-  }).join("");
-
-  emptyEl.style.display = found.length ? "none" : "block";
-
-  listEl.querySelectorAll(".card").forEach(card=>{
-    const head=card.querySelector(".card-head");
-    const toggle=()=>card.classList.toggle("open");
-    head.onclick=toggle;
-    head.onkeydown=e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); toggle(); } };
-  });
-  if(query && found.length===1) listEl.querySelector(".card")?.classList.add("open");
-  if(activeCat==="road" && found.length>=1) listEl.querySelector(".card")?.classList.add("open");
-}
-
-/* 検索 */
-qEl.addEventListener("input", ()=>{
-  query=qEl.value.trim().toLowerCase();
-  clearBtn.style.display=qEl.value?"block":"none";
-  render();
-});
-clearBtn.onclick=()=>{ qEl.value=""; query=""; clearBtn.style.display="none"; qEl.focus(); render(); };
-document.querySelectorAll(".kw").forEach(k=>{
-  k.onclick=()=>{
-    qEl.value=k.textContent; query=k.textContent.toLowerCase();
-    clearBtn.style.display="block"; activeCat="all";
-    buildCats(); render(); document.querySelector("main").scrollIntoView({behavior:"smooth"});
-  };
-});
-resetBtn.onclick=()=>{ qEl.value=""; query=""; activeCat="all"; clearBtn.style.display="none"; buildCats(); render(); };
-document.getElementById("roadCta").onclick=()=>{
-  activeCat="road"; query=""; qEl.value=""; clearBtn.style.display="none";
-  buildCats(); render(); document.querySelector(".browse-h").scrollIntoView({behavior:"smooth"});
-};
-
-/* 初期描画 */
-setMuniState(); buildCats(); render();
-</script>
-</body>
-</html>
-
+    
